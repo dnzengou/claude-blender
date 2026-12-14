@@ -13,7 +13,7 @@ jobs:
 
     strategy:
       matrix:
-        python-version: ["3.10", "3.12"]
+        python-version: ["3.10", "3.12", "3.13"]
 
     steps:
       - uses: actions/checkout@v4
@@ -33,3 +33,26 @@ jobs:
 
       - name: Unit tests
         run: python -m unittest discover tests -v
+
+      # Start the real CLI. Unit tests import the module and never used to
+      # reach argparse, so a conflicting option string stayed green.
+      - name: Run the CLI
+        run: |
+          python blender_gen.py --help
+          python blender_gen.py --version
+          python blender_gen.py --list-demos
+          python blender_gen.py "a torus" --dry-run
+          if python blender_gen.py --doctor > /tmp/doctor.out 2>&1; then
+            code=0
+          else
+            code=$?
+          fi
+          cat /tmp/doctor.out
+          if grep -E 'Traceback|ArgumentError|conflicting option string' /tmp/doctor.out; then
+            echo "error: --doctor crashed"
+            exit 1
+          fi
+          if [ "$code" -gt 1 ]; then
+            echo "error: --doctor exited $code"
+            exit 1
+          fi
