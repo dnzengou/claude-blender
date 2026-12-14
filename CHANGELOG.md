@@ -9,6 +9,16 @@ For architecture rationale and roadmap context, see
 
 ---
 
+## [0.21.1] — 2026-12-14
+
+### Fixed
+- **CLI startup.** `--version` was registered twice in `main()` (the v0.19
+  `--doctor` registration and a second copy merged in beside it), so
+  argparse raised `conflicting option string: --version` before any
+  command could run, including `--help`, `--version`, and `--doctor`.
+  The duplicate registration is removed. Subprocess smoke tests now
+  start the CLI, and CI runs them on Python 3.10, 3.12, and 3.13.
+
 ## [0.19.0] — 2026-11-08 · updated 2026-11-09
 
 ### Fixed

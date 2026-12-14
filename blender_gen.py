@@ -58,7 +58,7 @@ for _stream in (sys.stdout, sys.stderr):
         except Exception:  # noqa: BLE001 — defensive: never crash on stream config
             pass
 
-__version__ = "0.21.0"
+__version__ = "0.21.1"
 USER_AGENT = f"claude-blender/{__version__}"
 
 MCP_TIMEOUT = 10  # seconds
@@ -1079,10 +1079,6 @@ def main():
     parser = argparse.ArgumentParser(
         prog="claude-blender",
         description="Claude -> Blender: natural language to bpy scripts"
-    )
-    parser.add_argument(
-        "--version", action="version", version=f"claude-blender {__version__}",
-        help="Print version and exit",
     )
     parser.add_argument("--version", action="version", version=f"claude-blender {__version__}")
     parser.add_argument("--doctor", action="store_true",
